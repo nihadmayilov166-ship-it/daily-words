@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Daily Words</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+body { font-family: sans-serif; padding: 20px; }
+input, textarea { width: 100%; padding: 10px; margin: 10px 0; }
+button { padding: 10px; width: 100%; background:#007aff; color:white; border:none; border-radius:6px; }
+#wordBox { font-size: 24px; margin: 20px 0; text-align:center; }
+</style>
+</head>
+<body>
+
+<h2>Daily English Words</h2>
+
+<textarea id="words" placeholder="Kelime listeni buraya yaz (her satıra bir kelime)"></textarea>
+
+<button onclick="saveWords()">Kaydet</button>
+<button onclick="showRandomWord()">Rastgele Kelime Göster</button>
+
+<div id="wordBox"></div>
+
+<script>
+function saveWords(){
+    localStorage.setItem("myWords", document.getElementById("words").value);
+    alert("Kelimeler kaydedildi!");
+}
+
+function showRandomWord(){
+    const list = (localStorage.getItem("myWords") || "").split("\n").filter(x=>x.trim()!="");
+    if(list.length === 0){ alert("Kelime yok!"); return; }
+    const w = list[Math.floor(Math.random() * list.length)];
+    document.getElementById("wordBox").innerText = w;
+
+    // Notification
+    Notification.requestPermission().then(perm => {
+        if(perm === "granted"){
+            new Notification("Bugünün kelimesi:", { body: w });
+        }
+    });
+}
+
+// Load words on start
+document.getElementById("words").value = localStorage.getItem("myWords") || "";
+</script>
+
+</body>
+</html>
